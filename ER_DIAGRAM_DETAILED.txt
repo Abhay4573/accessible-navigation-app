@@ -1,0 +1,391 @@
+╔══════════════════════════════════════════════════════════════════╗
+║              ENTITY-RELATIONSHIP DIAGRAM (ER DIAGRAM)            ║
+║                 ACCESSIBLE NAVIGATOR SYSTEM                      ║
+╚══════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════
+                        VISUAL REPRESENTATION
+═══════════════════════════════════════════════════════════════════
+
+                    ┌─────────────────┐
+                    │      USER       │
+                    │  PK: user_id    │
+                    │  - name         │
+                    │  - email        │
+                    │  - phone        │
+                    │  - profile      │
+                    └────────┬────────┘
+                             │
+         ┌──────────────────┼──────────────────┐
+         │                  │                   │
+         ▼                  ▼                   ▼
+┌─────────────────┐ ┌──────────────┐  ┌────────────────┐
+│ SAVED_LOCATION  │ │    ROUTE     │  │ ACCESSIBILITY  │
+│ PK: saved_id    │ │ PK: route_id │  │    REPORT      │
+│ FK: user_id     │ │ FK: user_id  │  │ PK: report_id  │
+│ FK: location_id │ │ FK: start_id │  │ FK: user_id    │
+│ - nickname      │ │ FK: end_id   │  │ FK: location_id│
+└─────────────────┘ │ - distance   │  │ - issue_type   │
+                    │ - duration   │  │ - severity     │
+                    │ - mode       │  │ - upvotes      │
+                    └──────┬───────┘  └────────┬───────┘
+                           │                   │
+                    ┌──────┴──────┐           │
+                    ▼             ▼           ▼
+            ┌──────────┐  ┌──────────┐ ┌──────────────┐
+            │ROUTE_STEP│  │ROUTE_ALERT│ │REPORT_UPVOTE │
+            │PK:step_id│  │PK:alert_id│ │PK: upvote_id │
+            │FK:route_id│  │FK:route_id│ │FK: report_id │
+            │-instruction│ │- message  │ │FK: user_id   │
+            └──────────┘  └──────────┘ └──────────────┘
+
+                    ┌─────────────────┐
+                    │    LOCATION     │
+                    │ PK: location_id │
+                    │ - name          │
+                    │ - address       │
+                    │ - latitude      │
+                    │ - longitude     │
+                    │ - city          │
+                    └────────┬────────┘
+                             │
+         ┌──────────────────┼──────────────────┐
+         ▼                  ▼                   ▼
+┌──────────────────┐ ┌──────────────┐  ┌──────────────┐
+│ACCESSIBILITY_    │ │CROWD_DENSITY │  │ ROUTE (ref)  │
+│   SCORE          │ │PK: density_id│  │              │
+│PK: score_id      │ │FK:location_id│  │              │
+│FK: location_id   │ │- percentage  │  │              │
+│- overall_score   │ │- level       │  │              │
+│- ramp_access     │ │- wait_time   │  │              │
+│- elevator        │ │- recorded_at │  │              │
+│- path_width      │ └──────────────┘  │              │
+│- surface_quality │                    │              │
+│- lighting        │                    │              │
+│- signage         │                    │              │
+└──────────────────┘                    └──────────────┘
+
+                    ┌─────────────────┐
+                    │      USER       │
+                    │  (Emergency)    │
+                    └────────┬────────┘
+                             │
+                    ┌────────┴────────┐
+                    ▼                 ▼
+        ┌──────────────────┐  ┌──────────────┐
+        │EMERGENCY_CONTACT │  │  SOS_ALERT   │
+        │PK: contact_id    │  │ PK: sos_id   │
+        │FK: user_id       │  │ FK: user_id  │
+        │- name            │  │ - latitude   │
+        │- phone           │  │ - longitude  │
+        │- relationship    │  │ - floor      │
+        └──────────────────┘  │ - zone       │
+                              │ - status     │
+                              └──────────────┘
+
+═══════════════════════════════════════════════════════════════════
+                        DETAILED ENTITY DESCRIPTIONS
+═══════════════════════════════════════════════════════════════════
+
+1. USER
+   ├─ user_id (PK) - Unique identifier
+   ├─ name - Full name
+   ├─ email - Email address (unique)
+   ├─ phone - Phone number
+   ├─ password_hash - Encrypted password
+   ├─ user_type - standard/premium/admin
+   ├─ mobility_profile - walking/wheelchair/visually_impaired/deaf_blind
+   ├─ voice_navigation - Boolean
+   ├─ high_contrast - Boolean
+   ├─ large_text - Boolean
+   ├─ created_at - Timestamp
+   └─ last_login - Timestamp
+
+2. LOCATION
+   ├─ location_id (PK) - Unique identifier
+   ├─ name - Location name
+   ├─ address - Full address
+   ├─ latitude - GPS coordinate
+   ├─ longitude - GPS coordinate
+   ├─ city - City name
+   ├─ state - State name
+   ├─ country - Country name
+   ├─ postal_code - ZIP/Postal code
+   ├─ location_type - building/landmark/transport/parking
+   ├─ amenities - JSON (restrooms, parking, etc.)
+   └─ created_at - Timestamp
+
+3. ACCESSIBILITY_SCORE
+   ├─ score_id (PK) - Unique identifier
+   ├─ location_id (FK) - References LOCATION
+   ├─ overall_score - 0-100 AI-calculated score
+   ├─ ramp_availability - 0-30 points
+   ├─ elevator_access - 0-25 points
+   ├─ path_width - 0-15 points
+   ├─ surface_quality - 0-15 points
+   ├─ lighting - 0-10 points
+   ├─ signage - 0-5 points
+   ├─ rating - excellent/good/fair/poor
+   ├─ recommendations - JSON array
+   ├─ total_reports - Number of community reports
+   └─ last_updated - Timestamp
+
+4. ROUTE
+   ├─ route_id (PK) - Unique identifier
+   ├─ user_id (FK) - References USER
+   ├─ start_location_id (FK) - References LOCATION
+   ├─ end_location_id (FK) - References LOCATION
+   ├─ distance_km - Total distance
+   ├─ duration_minutes - Estimated time
+   ├─ navigation_mode - walking/driving/wheelchair
+   ├─ path_coordinates - JSON array of lat/lng
+   ├─ steps - JSON array of directions
+   ├─ difficulty_level - easy/moderate/challenging/difficult
+   ├─ slope_max - Maximum slope angle
+   ├─ terrain_type - paved/cobblestone/gravel/rough
+   ├─ is_accessible - Boolean
+   └─ created_at - Timestamp
+
+5. ROUTE_STEP
+   ├─ step_id (PK) - Unique identifier
+   ├─ route_id (FK) - References ROUTE
+   ├─ step_number - Order in sequence
+   ├─ instruction - Turn-by-turn text
+   ├─ distance_meters - Distance for this step
+   ├─ duration_seconds - Time for this step
+   ├─ latitude - GPS coordinate
+   ├─ longitude - GPS coordinate
+   ├─ turn_type - straight/left/right/sharp_left/sharp_right/uturn
+   ├─ landmark - Nearby landmark
+   ├─ has_ramp - Boolean
+   └─ has_elevator - Boolean
+
+6. ROUTE_ALERT
+   ├─ alert_id (PK) - Unique identifier
+   ├─ route_id (FK) - References ROUTE
+   ├─ alert_type - hazard/construction/crowded/weather/safety
+   ├─ message - Alert description
+   ├─ latitude - GPS coordinate
+   ├─ longitude - GPS coordinate
+   ├─ severity - low/medium/high/critical
+   ├─ is_active - Boolean
+   ├─ created_at - Timestamp
+   └─ expires_at - Timestamp
+
+7. ACCESSIBILITY_REPORT
+   ├─ report_id (PK) - Unique identifier
+   ├─ user_id (FK) - References USER
+   ├─ location_id (FK) - References LOCATION
+   ├─ issue_type - broken_elevator/blocked_ramp/wet_floor/crowded/
+   │              construction/poor_lighting/other
+   ├─ description - Detailed description
+   ├─ severity - low/medium/high/critical
+   ├─ latitude - GPS coordinate
+   ├─ longitude - GPS coordinate
+   ├─ upvotes - Number of upvotes
+   ├─ verified - Boolean (3+ upvotes)
+   ├─ status - active/resolved/expired
+   ├─ created_at - Timestamp
+   └─ resolved_at - Timestamp
+
+8. REPORT_UPVOTE
+   ├─ upvote_id (PK) - Unique identifier
+   ├─ report_id (FK) - References ACCESSIBILITY_REPORT
+   ├─ user_id (FK) - References USER
+   └─ created_at - Timestamp
+
+9. CROWD_DENSITY
+   ├─ density_id (PK) - Unique identifier
+   ├─ location_id (FK) - References LOCATION
+   ├─ percentage - 0-100 congestion level
+   ├─ level - low/moderate/high/very_high
+   ├─ wait_time_minutes - Estimated wait time
+   ├─ people_count - Approximate count
+   └─ recorded_at - Timestamp
+
+10. SAVED_LOCATION
+    ├─ saved_id (PK) - Unique identifier
+    ├─ user_id (FK) - References USER
+    ├─ location_id (FK) - References LOCATION
+    ├─ nickname - User's custom name
+    ├─ notes - Personal notes
+    ├─ is_favorite - Boolean
+    └─ created_at - Timestamp
+
+11. NAVIGATION_HISTORY
+    ├─ history_id (PK) - Unique identifier
+    ├─ user_id (FK) - References USER
+    ├─ route_id (FK) - References ROUTE
+    ├─ started_at - Timestamp
+    ├─ completed_at - Timestamp
+    ├─ actual_duration_minutes - Real completion time
+    ├─ completed - Boolean
+    └─ feedback - JSON (rating, comments)
+
+12. EMERGENCY_CONTACT
+    ├─ contact_id (PK) - Unique identifier
+    ├─ user_id (FK) - References USER
+    ├─ name - Contact name
+    ├─ phone - Contact phone
+    ├─ email - Contact email
+    ├─ relationship - father/mother/friend/caregiver
+    ├─ is_primary - Boolean
+    └─ created_at - Timestamp
+
+13. SOS_ALERT
+    ├─ sos_id (PK) - Unique identifier
+    ├─ user_id (FK) - References USER
+    ├─ latitude - GPS coordinate
+    ├─ longitude - GPS coordinate
+    ├─ location_description - Text description
+    ├─ indoor_floor - Floor number
+    ├─ indoor_zone - Zone/wing identifier
+    ├─ nearest_landmark - Reference point
+    ├─ status - active/cancelled/resolved
+    ├─ contacts_notified - JSON array
+    ├─ activated_at - Timestamp
+    └─ resolved_at - Timestamp
+
+═══════════════════════════════════════════════════════════════════
+                            RELATIONSHIPS
+═══════════════════════════════════════════════════════════════════
+
+1. USER ──< ROUTE
+   One user can search multiple routes
+
+2. USER ──< ACCESSIBILITY_REPORT
+   One user can submit multiple reports
+
+3. USER ──< SAVED_LOCATION
+   One user can save multiple locations
+
+4. USER ──< EMERGENCY_CONTACT
+   One user can have multiple emergency contacts
+
+5. USER ──< NAVIGATION_HISTORY
+   One user has multiple navigation records
+
+6. USER ──< SOS_ALERT
+   One user can trigger multiple SOS alerts
+
+7. LOCATION ──< ROUTE (start)
+   One location can be start of multiple routes
+
+8. LOCATION ──< ROUTE (end)
+   One location can be end of multiple routes
+
+9. LOCATION ──< ACCESSIBILITY_SCORE
+   One location has one current accessibility score
+
+10. LOCATION ──< ACCESSIBILITY_REPORT
+    One location can have multiple reports
+
+11. LOCATION ──< CROWD_DENSITY
+    One location has multiple crowd density records
+
+12. LOCATION ──< SAVED_LOCATION
+    One location can be saved by multiple users
+
+13. ROUTE ──< ROUTE_STEP
+    One route contains multiple steps
+
+14. ROUTE ──< ROUTE_ALERT
+    One route can have multiple alerts
+
+15. ROUTE ──< NAVIGATION_HISTORY
+    One route can be in multiple history records
+
+16. ACCESSIBILITY_REPORT ──< REPORT_UPVOTE
+    One report can receive multiple upvotes
+
+═══════════════════════════════════════════════════════════════════
+                          DATABASE INDEXES
+═══════════════════════════════════════════════════════════════════
+
+PRIMARY INDEXES (Automatically created on PKs):
+- user_id
+- location_id
+- score_id
+- route_id
+- step_id
+- alert_id
+- report_id
+- upvote_id
+- density_id
+- saved_id
+- history_id
+- contact_id
+- sos_id
+
+FOREIGN KEY INDEXES (For join performance):
+- user_id (in all tables)
+- location_id (in related tables)
+- route_id (in ROUTE_STEP, ROUTE_ALERT, NAVIGATION_HISTORY)
+- report_id (in REPORT_UPVOTE)
+
+GEOSPATIAL INDEXES (For location queries):
+- (latitude, longitude) in LOCATION
+- (latitude, longitude) in ROUTE
+- (latitude, longitude) in ACCESSIBILITY_REPORT
+- (latitude, longitude) in SOS_ALERT
+
+COMPOSITE INDEXES (For common queries):
+- (user_id, created_at) in ROUTE
+- (location_id, recorded_at) in CROWD_DENSITY
+- (user_id, status) in SOS_ALERT
+- (location_id, status) in ACCESSIBILITY_REPORT
+
+═══════════════════════════════════════════════════════════════════
+                        SAMPLE DATA VOLUMES
+═══════════════════════════════════════════════════════════════════
+
+Expected Data Scale (1 Year):
+- USERS: 100,000 registered users
+- LOCATIONS: 50,000 locations
+- ACCESSIBILITY_SCORES: 50,000 scores (1 per location)
+- ROUTES: 5,000,000 routes (50 per user)
+- ROUTE_STEPS: 30,000,000 steps (6 per route)
+- ROUTE_ALERTS: 500,000 alerts
+- ACCESSIBILITY_REPORTS: 200,000 reports
+- REPORT_UPVOTES: 1,000,000 upvotes
+- CROWD_DENSITY: 10,000,000 records (200 per location)
+- SAVED_LOCATIONS: 500,000 saved
+- NAVIGATION_HISTORY: 2,000,000 completed navigations
+- EMERGENCY_CONTACTS: 300,000 contacts (3 per user)
+- SOS_ALERTS: 10,000 SOS activations
+
+Total Storage Estimate: 100-150 GB
+
+═══════════════════════════════════════════════════════════════════
+                    DATA INTEGRITY CONSTRAINTS
+═══════════════════════════════════════════════════════════════════
+
+1. UNIQUE CONSTRAINTS:
+   - USER.email (unique)
+   - USER.phone (unique)
+   - REPORT_UPVOTE(report_id, user_id) (one upvote per user per report)
+
+2. CHECK CONSTRAINTS:
+   - ACCESSIBILITY_SCORE.overall_score BETWEEN 0 AND 100
+   - CROWD_DENSITY.percentage BETWEEN 0 AND 100
+   - ROUTE.distance_km > 0
+   - ROUTE.duration_minutes > 0
+
+3. NOT NULL CONSTRAINTS:
+   - All primary keys
+   - USER.email, USER.password_hash
+   - LOCATION.latitude, LOCATION.longitude
+   - ROUTE.start_location_id, ROUTE.end_location_id
+
+4. CASCADE DELETE:
+   - When USER deleted → delete all related records
+   - When ROUTE deleted → delete ROUTE_STEPs and ROUTE_ALERTs
+   - When ACCESSIBILITY_REPORT deleted → delete REPORT_UPVOTEs
+
+═══════════════════════════════════════════════════════════════════
+
+This ER diagram represents a comprehensive database schema for the
+Accessible Navigator system with proper normalization, relationships,
+and scalability considerations.
+
+═══════════════════════════════════════════════════════════════════

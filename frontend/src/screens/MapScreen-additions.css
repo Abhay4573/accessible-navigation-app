@@ -1,0 +1,171 @@
+/* Add these styles at the end of your existing MapScreen.css */
+
+/* Back button */
+.back-btn {
+  background: rgba(10, 14, 39, 0.8) !important;
+  border: 2px solid rgba(0, 212, 255, 0.3) !important;
+  color: #e0e7ff !important;
+}
+
+.back-btn:hover {
+  background: rgba(0, 212, 255, 0.2) !important;
+  border-color: #00d4ff !important;
+  transform: translateX(-5px) !important;
+}
+
+/* Loading overlay */
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 14, 39, 0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  border-radius: 25px;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 5px solid rgba(0, 212, 255, 0.2);
+  border-top-color: #00d4ff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-overlay p {
+  color: #e0e7ff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Go home button */
+.go-home-btn {
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+.go-home-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0, 212, 255, 0.6);
+}
+
+/* Route path styles */
+.leaflet-interactive {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Map controls positioning */
+.map-controls {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .map-controls {
+    width: 100%;
+  }
+  
+  .nav-btn {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .loading-overlay p {
+    font-size: 1rem;
+    padding: 0 1rem;
+    text-align: center;
+  }
+}
+
+/* Animation for route path */
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Popup customization */
+.leaflet-popup-content {
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-popup-content strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 1.05rem;
+}
+
+/* Alert icon animation */
+.alert-icon {
+  animation: ring 2s ease-in-out infinite;
+}
+
+@keyframes ring {
+  0%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(-10deg); }
+  20%, 40% { transform: rotate(10deg); }
+  50% { transform: rotate(0deg); }
+}
+
+/* Step number animation */
+.step-number {
+  animation: stepGlow 3s ease-in-out infinite;
+}
+
+@keyframes stepGlow {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 4px 25px rgba(0, 212, 255, 0.7), 0 0 40px rgba(168, 85, 247, 0.4);
+  }
+}
+
+/* Success state for navigation */
+.nav-btn.start-btn:active {
+  transform: translateY(-1px);
+  animation: success-pulse 0.3s ease;
+}
+
+@keyframes success-pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* High visibility mode for map */
+.high-contrast .leaflet-container {
+  filter: contrast(1.5) brightness(1.2);
+}
+
+/* Focus states for better accessibility */
+.map-screen *:focus-visible {
+  outline: 3px solid #00d4ff;
+  outline-offset: 2px;
+}

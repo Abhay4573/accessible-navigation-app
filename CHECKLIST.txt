@@ -1,0 +1,111 @@
+═══════════════════════════════════════════════════════════
+         ACCESSIBLE NAVIGATOR - QUICK START CHECKLIST
+═══════════════════════════════════════════════════════════
+
+📋 PRE-FLIGHT CHECKLIST:
+
+□ Node.js is installed
+  → Test: Open terminal and type: node --version
+  → Should show: v18.x.x or higher
+
+□ You're in the correct folder
+  → C:\Users\91787\Desktop\accessible navigation app
+
+═══════════════════════════════════════════════════════════
+
+🚀 LAUNCH SEQUENCE (Do Once):
+
+STEP 1: INSTALL EVERYTHING
+□ Double-click: setup.bat
+□ Wait for "Installation Complete!" message
+□ Close the window
+
+═══════════════════════════════════════════════════════════
+
+🎮 START THE APP (Do Every Time):
+
+STEP 2: START BACKEND SERVER
+□ Double-click: start-backend.bat
+□ Wait for: "Server is running on port 5000"
+□ ⚠️  KEEP THIS WINDOW OPEN!
+
+STEP 3: START FRONTEND APP
+□ Double-click: start-frontend.bat
+□ Browser opens automatically
+□ ⚠️  KEEP THIS WINDOW OPEN TOO!
+
+═══════════════════════════════════════════════════════════
+
+✅ SUCCESS INDICATORS:
+
+Backend Terminal Shows:
+   🚀 Server is running on port 5000
+   📍 Health check: http://localhost:5000/health
+
+Frontend Terminal Shows:
+   Compiled successfully!
+   Local: http://localhost:3000
+
+Browser:
+   ✓ Opens automatically to http://localhost:3000
+   ✓ Shows Accessible Navigator interface
+
+═══════════════════════════════════════════════════════════
+
+🛑 TO STOP THE APP:
+
+1. Press Ctrl + C in Backend terminal
+2. Press Ctrl + C in Frontend terminal
+3. Close browser tab
+
+═══════════════════════════════════════════════════════════
+
+⚠️  TROUBLESHOOTING:
+
+Problem: Script won't run
+Fix: Right-click PowerShell → Run as Admin
+     Type: Set-ExecutionPolicy RemoteSigned
+     Press Y, then Enter
+
+Problem: "react-scripts not found"
+Fix: Open terminal in frontend folder
+     Type: npm install
+     Then: npm start
+
+Problem: "Port already in use"
+Fix: Close other apps using ports 3000 or 5000
+     Or restart your computer
+
+Problem: Nothing happens when clicking .bat files
+Fix: Open terminal manually and type commands:
+     cd backend
+     npm install
+     npm start
+
+═══════════════════════════════════════════════════════════
+
+📁 QUICK REFERENCE:
+
+setup.bat            → Install everything (once)
+start-backend.bat    → Start server (every time)
+start-frontend.bat   → Start app (every time)
+START_HERE.md        → Full instructions
+INSTALLATION.md      → Detailed guide
+README.md            → About the project
+
+═══════════════════════════════════════════════════════════
+
+🎯 READY TO GO:
+
+1. ✓ Read this checklist
+2. □ Run setup.bat (one time)
+3. □ Run start-backend.bat
+4. □ Run start-frontend.bat
+5. □ Open http://localhost:3000
+6. □ Enjoy your app!
+
+═══════════════════════════════════════════════════════════
+
+Need help? Check START_HERE.md for detailed instructions!
+
+═══════════════════════════════════════════════════════════
